@@ -24,7 +24,7 @@ I consolidated my existing voice guides, added rules for upstream communication,
 
 **Unit 7: Ship-gate and gate manifest**
 
-Pending completion.
+I used plan-check to evaluate my proposed solution and testing strategy. The initial rejection helped me identify gaps in my scope and testing approach, which I addressed before receiving an accepted verdict. 
 
 **Unit 8: PR-monitor and playbook**
 
@@ -221,10 +221,10 @@ This is a preliminary implementation plan based on the source investigation. The
 
 **Toolkit**
 
-- Tool: plan-check, planned for reviewing my implementation plan.
-- What it produced: Pending.
-- Difficulties: The original issue has a broad scope, and the relevant menu actions may be distributed across multiple files.
-- What changed: I narrowed my proposed contribution to the Analyze menu to keep the implementation manageable.
+- Tool: plan-check, which I used to evaluate my implementation plan and draft comment against the issue requirements and reproduction evidence.
+- What it produced: The initial evaluation rejected my plan because it excluded the Properties and QTAIM subcommands and did not include a specific regression test. After revising the plan, all seven checks passed.
+- Difficulties: My initial scope was too narrow compared to the maintainer's suggestions. I also found that source-code verification alone was not enough to establish whether the proposed fix would work.
+- What changed: I expanded the plan to cover the missing accelerators in the Properties and QTAIM submenus, documented my proposed letter choices, and designed a regression test to check for missing and conflicting accelerators. I also identified a limitation in plan-check's procedure regarding reproduction evidence when no reproduction comment is posted upstream.
 
 ---
 
@@ -245,16 +245,14 @@ I will record the actual results and any testing limitations after implementatio
 
 **Toolkit**
 
-- Tool: Git Bash and repro-check for the baseline source inspection. Build and runtime validation tools have not been run yet.
-- What it produced: A verified source-level baseline and an accepted reproduction report. No post-fix test results are available.
-- Difficulties: The local Qt installation and build environment have not been verified.
-- What changed: I separated the checks that can be performed directly on the source from the runtime and regression checks that require a working build.
+- Tool: plan-check and source-code inspection using grep.
+- What it produced: A testing strategy covering missing accelerator markers, uniqueness within each parent menu, and keyboard navigation.
+- Difficulties: My local Qt environment was not ready for building and running the application. My initial testing strategy also lacked a concrete before-and-after regression test.
+- What changed: I designed a proposed regression test named `testAnalyzeMenuMnemonics` using the existing plugin smoke-test structure. The test has not been implemented or executed yet.
 
 ---
 
 ## Implementation Notes
-
-**November 29, 2026**
 
 I completed my issue scout setup and ran three search queries that returned 279 unique issues. After applying my ranking filters, 183 issues remained, and the top five passed my initial rubric.
 
@@ -271,6 +269,11 @@ I consolidated my voice guides, installed the voice guard, and verified that the
 I inspected commit `4bc77ed48` and found missing mnemonic markers in several Analyze plugin actions. I also identified potential conflicts with existing accelerators and narrowed the proposed work to the main Analyze menu.
 
 My first reproduction report was rejected because the inspection steps were not executable. I added exact commands, the repository URL, the inspected commit, and conflict evidence. The second repro-check evaluation accepted all three checks. No application source code was changed, and runtime testing remains pending.
+
+I prepared my implementation plan and used plan-check to evaluate it. My first plan focused only on the main Analyze menu commands, but the evaluation pointed out that the maintainer's checklist also included the Properties and QTAIM subcommands.
+
+I expanded the scope to include these submenus and selected accelerator letters based on the issue discussion and potential conflicts. I also designed a more specific regression testing strategy. After making these changes, all seven plan-check criteria passed.
+
 
 **Toolkit**
 
@@ -319,7 +322,7 @@ Another challenge was making my source investigation repeatable. My first repro-
 
 **What I'd Do Differently Next Time**
 
-I would spend more time defining what makes an issue manageable before running the initial search. In addition to repository activity and claim status, I would consider the development environment, the availability of existing tests, and whether the proposed changes can be implemented independently.
+ In addition to repository activity and claim status, I would consider the development environment, the availability of existing tests, and whether the proposed changes can be implemented independently.
 
 I would also consider adding a way to flag issues with unresolved design decisions or unclear implementation boundaries. This could reduce the amount of manual screening needed and make the selection process more efficient.
 
